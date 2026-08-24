@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>🌿 Plant Doctor AI — Intelligent Plant Disease Detection & Care</title>
+    <meta name="description" content="AI-powered plant disease recognition and agronomic care assistant. Identify crop leaf diseases and receive targeted treatments.">
+    <meta name="theme-color" content="#065f46">
+    <link rel="icon" href="{{ url_for('static', filename='images/logo.svg') }}" type="image/svg+xml">
+    
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Application Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body { font-family: 'Plus Jakarta Sans', -apple-system, sans-serif; }
+    </style>
+</head>
+<body>
+
+    <!-- ======================================================================
+         SITE HEADER / NAVBAR
+         ====================================================================== -->
+    <header class="site-header">
+        <div class="container header-container">
+            <a href="#hero" class="brand-logo">
+                <div class="brand-icon">🌿</div>
+                <div class="brand-text">
+                    <span class="brand-title">Plant Doctor AI</span>
+                    <span class="brand-badge">Agri-Vision 2.0</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation Links -->
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#hero" class="nav-link active">Home</a></li>
+                    <li><a href="#detect" class="nav-link">Detect</a></li>
+                    <li><a href="#chat-section" class="nav-link">Plant Doctor</a></li>
+                    <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#detect" class="nav-action-btn"><span>🌿</span> Analyze Plant</a></li>
+                </ul>
+            </nav>
+
+            <!-- Mobile Hamburger Toggle -->
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle navigation menu">
+                ☰
+            </button>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div class="mobile-nav-drawer" id="mobile-nav-drawer">
+            <a href="#hero" class="mobile-nav-link">🏠 Home</a>
+            <a href="#detect" class="mobile-nav-link">📷 Detect Disease</a>
+            <a href="#chat-section" class="mobile-nav-link">💬 Plant Doctor AI</a>
+            <a href="#how-it-works" class="mobile-nav-link">⚙️ How It Works</a>
+            <a href="#about" class="mobile-nav-link">📖 About</a>
+        </div>
+    </header>
+
+    <!-- ======================================================================
+         HERO SECTION
+         ====================================================================== -->
+    <section class="hero-section" id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <!-- Left: Headline & CTAs -->
+                <div class="hero-content">
+                    <div class="hero-tag">
+                        <span class="hero-tag-pulse"></span>
+                        AI-POWERED PLANT CARE ASSISTANT
+                    </div>
+                    <h1 class="hero-title">
+                        Detect Plant Diseases <br>
+                        <span class="hero-highlight">with Precision AI</span>
+                    </h1>
+                    <p class="hero-lead">
+                        Upload a leaf photo and let AI identify possible diseases and guide you toward practical plant care. Instant diagnosis, organic remedies, and proactive crop management.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#detect" class="btn-primary-lg">
+                            <span>🌿</span> Analyze Your Plant
+                        </a>
+                        <a href="#how-it-works" class="btn-secondary-lg">
+                            <span>ℹ️</span> How It Works
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Visual Card -->
+                <div class="hero-visual">
+                    <div class="hero-card-preview">
+                        <span class="hero-card-badge">Neural Scan</span>
+                        <div class="hero-card-img-wrapper">
+                            <img src="{{ url_for('static', filename='images/Apple_tree_leaf.jpg') }}" alt="AI Leaf Analysis Sample" class="hero-card-img">
+                            <div class="hero-card-scan-line"></div>
+                        </div>
+                        <div class="hero-card-body">
+                            <div class="hero-diag-pill">
+                                <span class="hero-diag-name">🌿 Cotton Bacterial Blight</span>
+                                <span class="hero-diag-conf">98.4% Match</span>
+                            </div>
+                            <p style="font-size: 0.8rem; color: var(--text-muted);">
+                                High-confidence match on Xanthomonas angular lesions. Copper Oxychloride + Streptocycline spray protocol ready.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         DIAGNOSTIC & UPLOAD SECTION
+         ====================================================================== -->
+    <section class="diagnostic-section" id="detect">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Fast Diagnostic Scanner</span>
+                <h2 class="section-title">Upload a Leaf Image</h2>
+                <p class="section-subtitle">Take a photo with your device camera or select a crisp leaf picture from your gallery.</p>
+            </div>
+
+            <div class="upload-container">
+                <div class="upload-card">
+
+                    <!-- Mobile Quick Input Buttons (Camera + Gallery) -->
+                    <div class="mobile-input-bar">
+                        <button type="button" class="btn-mobile-camera" id="btn-mobile-camera">
+                            <span class="btn-icon-lg">📷</span>
+                            <span>Take Photo</span>
+                        </button>
+                        <button type="button" class="btn-mobile-gallery" id="btn-mobile-gallery">
+                            <span class="btn-icon-lg">🖼️</span>
+                            <span>Choose Gallery</span>
+                        </button>
+                    </div>
+
+                    <!-- Hidden Inputs for Camera, Gallery, and Desktop -->
+                    <input type="file" id="camera-input" class="file-input-hidden" accept="image/*" capture="environment">
+                    <input type="file" id="gallery-input" class="file-input-hidden" accept="image/png, image/jpeg, image/jpg, image/webp">
+                    <input type="file" id="file-input" class="file-input-hidden" accept="image/png, image/jpeg, image/jpg, image/webp">
+
+                    <!-- Desktop Drag & Drop Area -->
+                    <div class="dropzone" id="dropzone">
+                        <div class="dropzone-icon">🌿</div>
+                        <h3 class="dropzone-title">Upload a Leaf Image</h3>
+                        <p class="dropzone-subtitle">Drag & drop your leaf photo here, or click to browse</p>
+                        <button type="button" class="btn-browse" id="btn-browse">
+                            <span>📁</span> Browse Image
+                        </button>
+                        <p class="upload-hints">Supported: JPG, JPEG, PNG, WEBP &bull; Max 15MB</p>
+                        <p class="upload-guidance-tip" style="font-size: 0.82rem; color: #047857; margin-top: 0.5rem; background: #ecfdf5; padding: 0.4rem 0.8rem; border-radius: 6px; border: 1px dashed #a7f3d0;">
+                            💡 <strong>Tip:</strong> For best accuracy, upload a clear image of a single leaf in good lighting with the affected area visible.
+                        </p>
+                    </div>
+
+                    <!-- Image Preview Card (Appears after file selection) -->
+                    <div class="preview-container" id="preview-container">
+                        <div class="preview-card">
+                            <div class="preview-media-wrapper">
+                                <img src="" alt="Selected leaf preview" class="preview-image" id="preview-image">
+                                
+                                <!-- Analyzing Radar Overlay Animation -->
+                                <div class="analyzing-overlay" id="analyzing-overlay">
+                                    <div class="scanner-laser"></div>
+                                    <div class="analyzing-spinner"></div>
+                                    <div class="analyzing-title">🔍 Analyzing your plant...</div>
+                                    <div class="analyzing-subtitle">Examining leaf textures, venation & cellular anomalies</div>
+                                </div>
+                            </div>
+
+                            <div class="preview-meta">
+                                <div class="preview-file-info">
+                                    <span class="preview-filename" id="preview-filename">leaf.jpg</span>
+                                    <span class="preview-filesize" id="preview-filesize">1.8 MB</span>
+                                </div>
+                                <div class="hero-tag" style="margin: 0; padding: 0.25rem 0.65rem;">
+                                    ✓ Ready for Analysis
+                                </div>
+                            </div>
+
+                            <div class="preview-actions-bar">
+                                <div class="preview-sub-actions">
+                                    <button type="button" class="btn-action-text" id="btn-change-image">🔄 Change Image</button>
+                                    <button type="button" class="btn-action-text" id="btn-remove-image">❌ Remove</button>
+                                </div>
+                                <button type="button" class="btn-analyze-primary" id="btn-analyze">
+                                    <span>🌿</span> Analyze Plant
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         PREDICTION RESULTS DASHBOARD (Initially Hidden / Active on result)
+         ====================================================================== -->
+    <section class="results-section {% if result %}active{% endif %}" id="results-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Diagnostic Report</span>
+                <h2 class="section-title">AI Detection Result</h2>
+                <p class="section-subtitle">Real-time model prediction, symptom breakdown, and actionable treatment protocols.</p>
+            </div>
+
+            <div class="result-grid">
+                <!-- Left Column: Uploaded Leaf Image -->
+                <div class="result-image-card">
+                    <div class="result-image-wrapper">
+                        <img src="{% if result %}{{ imagepath }}{% else %}{{ url_for('static', filename='images/Apple_tree_leaf.jpg') }}{% endif %}" alt="Analyzed Leaf" class="result-main-image" id="result-main-image">
+                    </div>
+                    <div class="result-image-meta">
+                        <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">Uploaded Sample</span>
+                        <span style="font-size: 0.75rem; color: var(--primary-700); font-weight: 700;">Verified Diagnostic</span>
+                    </div>
+                    <div style="padding: 1rem 1.25rem;">
+                        <button type="button" class="reanalyze-btn" id="btn-analyze-another">
+                            <span>🔄</span> Analyze Another Image
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Diagnostic Information -->
+                <div class="result-report-card">
+                    <div class="report-header">
+                        <div class="report-badge-row">
+                            <span class="status-badge {% if result %}{{ prediction.status }}{% else %}diseased{% endif %}" id="result-status-badge">
+                                {% if result and prediction.status == 'healthy' %}
+                                    ✅ Healthy Foliage
+                                {% elif result and prediction.status == 'invalid' %}
+                                    ⚠️ Non-Leaf Object
+                                {% else %}
+                                    🌿 Disease Detected
+                                {% endif %}
+                            </span>
+                            <span class="plant-badge" id="result-plant-badge">
+                                {% if result %}{{ prediction.plant }}{% else %}Plant{% endif %}
+                            </span>
+                            <span class="category-badge" id="result-category-badge">
+                                {% if result %}{{ prediction.category }}{% else %}Fungal Infection{% endif %}
+                            </span>
+                            <span class="confidence-category-badge" id="result-confidence-category-badge" style="background: rgba(16, 185, 129, 0.12); color: #065f46; padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; border: 1px solid rgba(16, 185, 129, 0.25);">
+                                {% if result and prediction.confidence_category %}{{ prediction.confidence_category }}{% else %}High Confidence{% endif %}
+                            </span>
+                            <span class="engine-badge" id="result-engine-badge" style="background: rgba(14, 116, 144, 0.1); color: #0e7490; padding: 0.25rem 0.65rem; border-radius: 9999px; font-size: 0.78rem; font-weight: 700; border: 1px solid rgba(14, 116, 144, 0.25); display: inline-flex; align-items: center; gap: 0.25rem;">
+                                🤖 Powered by {% if result %}{{ prediction.ai_engine }}{% else %}Gemini AI{% endif %}
+                            </span>
+                        </div>
+
+                        <h3 class="report-title" id="result-title">
+                            {% if result %}{{ prediction.display_name }}{% else %}Apple — Black Rot{% endif %}
+                        </h3>
+
+                        <!-- Quality & Confidence Advisory Warnings -->
+                        <div id="result-warning-banner" class="result-warning-banner" style="display: {% if result and (prediction.confidence_warning or prediction.quality_warnings) %}block{% else %}none{% endif %}; background: #fffbeb; border: 1px solid #fef3c7; border-left: 4px solid #f59e0b; padding: 0.75rem 1rem; border-radius: 8px; margin-bottom: 1rem; color: #92400e; font-size: 0.88rem;">
+                            <div id="result-warning-text">
+                                {% if result and prediction.confidence_warning %}<div>⚠️ {{ prediction.confidence_warning }}</div>{% endif %}
+                                {% if result and prediction.quality_warnings %}
+                                    {% for qw in prediction.quality_warnings %}
+                                        <div>📸 {{ qw }}</div>
+                                    {% endfor %}
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Confidence Progress Gauge -->
+                        <div class="confidence-container">
+                            <div class="confidence-header">
+                                <span class="confidence-label">Confidence Assessment</span>
+                                <span class="confidence-value" id="result-confidence-val">
+                                    {% if result %}{{ prediction.confidence }}%{% else %}92.0%{% endif %}
+                                </span>
+                            </div>
+                            <div class="confidence-track">
+                                <div class="confidence-bar" id="result-confidence-bar" style="width: {% if result %}{{ prediction.confidence }}%{% else %}92.0%{% endif %};"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Structured Diagnostic Cards -->
+                    <div class="diagnostic-blocks">
+                        <!-- Overview -->
+                        <div class="diag-card">
+                            <div class="diag-card-title">📖 Description & Overview</div>
+                            <div class="diag-card-body" id="result-overview">
+                                {% if result %}{{ prediction.description }}{% else %}Detailed pathology description and agronomic context.{% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Symptoms -->
+                        <div class="diag-card">
+                            <div class="diag-card-title">🔍 Common Observable Symptoms</div>
+                            <div class="diag-card-body">
+                                <ul class="diag-list" id="result-symptoms-list">
+                                    {% if result and prediction.symptoms %}
+                                        {% for s in prediction.symptoms %}
+                                            <li>{{ s }}</li>
+                                        {% endfor %}
+                                    {% else %}
+                                        <li>Angular water-soaked spots bounded by leaf veins on lower surfaces</li>
+                                        <li>Blackening of leaf veins leading to premature leaf drop</li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Causes -->
+                        <div class="diag-card">
+                            <div class="diag-card-title">🔬 Primary Causes & Pathogens</div>
+                            <div class="diag-card-body">
+                                <ul class="diag-list" id="result-causes-list">
+                                    {% if result and prediction.causes %}
+                                        {% for c in prediction.causes %}
+                                            <li>{{ c }}</li>
+                                        {% endfor %}
+                                    {% else %}
+                                        <li>Bacterial pathogen Xanthomonas citri pv. malvacearum</li>
+                                        <li>High humidity (>85%) and temperature between 25°C–30°C</li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Recommended Treatment -->
+                        <div class="diag-card" style="border-left: 4px solid var(--primary-600);">
+                            <div class="diag-card-title">💊 Recommended Care & Treatment</div>
+                            <div class="diag-card-body">
+                                <ul class="diag-list" id="result-treatment-list">
+                                    {% if result and prediction.treatment %}
+                                        {% for t in prediction.treatment %}
+                                            <li>{{ t }}</li>
+                                        {% endfor %}
+                                    {% else %}
+                                        <li>Spray Copper Oxychloride 50% WP (2.5 g/L) mixed with Streptocycline (0.1 g/L).</li>
+                                        <li>Remove and safely burn infected plant residue after harvest.</li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Prevention Protocols -->
+                        <div class="diag-card">
+                            <div class="diag-card-title">🛡️ Long-term Prevention Guidelines</div>
+                            <div class="diag-card-body">
+                                <ul class="diag-list" id="result-prevention-list">
+                                    {% if result and prediction.prevention %}
+                                        {% for p in prediction.prevention %}
+                                            <li>{{ p }}</li>
+                                        {% endfor %}
+                                    {% else %}
+                                        <li>Treat seeds with acid delinting prior to sowing.</li>
+                                        <li>Plant certified disease-resistant hybrids.</li>
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Top Candidate Predictions Card -->
+                        <div class="diag-card" id="top-candidates-card" style="display: {% if result and prediction.top_candidates %}block{% else %}none{% endif %};">
+                            <div class="diag-card-title">📊 Top Candidate Class Probabilities</div>
+                            <div class="diag-card-body">
+                                <ul class="diag-list" id="result-candidates-list">
+                                    {% if result and prediction.top_candidates %}
+                                        {% for cand in prediction.top_candidates %}
+                                            <li><strong>{{ cand.display_name }}</strong>: {{ cand.confidence }}% match</li>
+                                        {% endfor %}
+                                    {% endif %}
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Extension Advice -->
+                        <div class="diag-card" style="background: var(--bg-card-subtle);">
+                            <div class="diag-card-title">👨‍🌾 Agricultural Extension Guidance</div>
+                            <div class="diag-card-body" id="result-advice">
+                                {% if result %}{{ prediction.professional_advice }}{% else %}Consult your local Krishi Vigyan Kendra (KVK) or agricultural extension officer if disease spreads across the field canopy.{% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Multimodal Gemini Vision AI Second Opinion Card -->
+                        <div class="diag-card" id="gemini-vision-card" style="border: 2px solid #84cc16; background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);">
+                            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">
+                                <div class="diag-card-title" style="margin: 0; color: #166534;">
+                                    <span>🧠</span> Multimodal Gemini Vision Inspection
+                                </div>
+                                <span style="font-size: 0.75rem; background: #dcfce7; color: #15803d; padding: 0.25rem 0.65rem; border-radius: 9999px; font-weight: 700;">
+                                    Gemini 3.6 Flash
+                                </span>
+                            </div>
+                            <p style="font-size: 0.85rem; color: #4b5563; margin-bottom: 0.85rem;">
+                                Direct pixel-level pathology analysis of leaf lesions, stage severity, and personalized care plan.
+                            </p>
+                            <button type="button" class="btn-secondary-lg" id="btn-run-vision" style="width: 100%; padding: 0.7rem; font-size: 0.92rem; border-color: #86efac;">
+                                <span>🔬</span> Run Deep Gemini Vision Analysis
+                            </button>
+                            <div id="vision-result-content" style="display: none; margin-top: 1rem; font-size: 0.9rem; line-height: 1.6; color: #1f2937;"></div>
+                            <div id="vision-loading" style="display: none; text-align: center; padding: 1.5rem 0; color: #15803d;">
+                                <div class="analyzing-spinner" style="width: 2rem; height: 2rem; border-width: 2px; border-top-color: #16a34a; margin: 0 auto 0.5rem;"></div>
+                                <span style="font-size: 0.85rem; font-weight: 600;">Gemini Vision is inspecting leaf textures & lesions...</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scroll to Chatbot CTA -->
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <button type="button" class="btn-primary-lg" id="btn-scroll-to-chat" style="width: 100%;">
+                            <span>💬</span> Ask Plant Doctor AI About This Disease
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         PLANT DOCTOR AI CHATBOT
+         ====================================================================== -->
+    <section class="chatbot-section" id="chat-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Context-Aware AI Assistant</span>
+                <h2 class="section-title">🌿 Plant Doctor AI</h2>
+                <p class="section-subtitle">Ask questions specifically tailored to your diagnosed crop condition, treatment schedules, and organic remedies.</p>
+            </div>
+
+            <div class="chat-card">
+                <!-- Chat Header -->
+                <div class="chat-header">
+                    <div class="chat-header-info">
+                        <div class="chat-avatar">🌿</div>
+                        <div class="chat-header-titles">
+                            <span class="chat-bot-name">Plant Doctor AI</span>
+                            <span class="chat-bot-status">
+                                <span class="status-dot-online"></span> Diagnostic Intelligence Active
+                            </span>
+                        </div>
+                    </div>
+                    <div class="chat-context-badge" id="chat-context-badge">
+                        {% if result %}Diagnosed: {{ prediction.display_name }}{% else %}General Care{% endif %}
+                    </div>
+                </div>
+
+                <!-- Chat Message Feed -->
+                <div class="chat-messages" id="chat-messages">
+                    <div class="chat-bubble bot">
+                        <p>Hello! I am your <strong>Plant Doctor AI</strong> assistant. 🌿</p>
+                        <p>Upload a leaf image above to get a precision diagnosis, or ask me any question about plant diseases, organic remedies, watering schedules, or prevention techniques!</p>
+                    </div>
+                </div>
+
+                <!-- Typing Animated Dots Indicator -->
+                <div class="chat-typing" id="chat-typing">
+                    <span style="font-size: 0.8rem; color: var(--text-muted); margin-right: 0.5rem;">Plant Doctor is thinking</span>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                    <div class="typing-dot"></div>
+                </div>
+
+                <!-- Quick Suggestion Action Chips -->
+                <div class="chat-suggestions" id="chat-suggestions">
+                    <button type="button" class="suggestion-chip">How do I treat this?</button>
+                    <button type="button" class="suggestion-chip">What caused this disease?</button>
+                    <button type="button" class="suggestion-chip">How do I prevent it?</button>
+                    <button type="button" class="suggestion-chip">What organic remedies work?</button>
+                    <button type="button" class="suggestion-chip">Can I save the plant?</button>
+                </div>
+
+                <!-- Chat Input Bar -->
+                <div class="chat-input-wrapper">
+                    <form class="chat-form" id="chat-form">
+                        <input type="text" id="chat-input" class="chat-input" placeholder="Ask Plant Doctor anything about this disease..." autocomplete="off">
+                        <button type="submit" class="btn-chat-send" aria-label="Send message">➤</button>
+                    </form>
+                    <p class="chat-disclaimer">
+                        Plant Doctor AI provides general agricultural guidance. For severe or commercial crop issues, consult a certified extension specialist.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         "HOW IT WORKS" 4-STEP SECTION
+         ====================================================================== -->
+    <section class="how-it-works-section" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Simple 4-Step Process</span>
+                <h2 class="section-title">How It Works</h2>
+                <p class="section-subtitle">From leaf photo to personalized agronomic recovery plan in seconds.</p>
+            </div>
+
+            <div class="steps-grid">
+                <!-- Step 1 -->
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <div class="step-icon-badge">📷</div>
+                    <h3 class="step-title">Upload Leaf</h3>
+                    <p class="step-desc">Capture a clear photo using your smartphone camera or upload a leaf image from your device gallery.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <div class="step-icon-badge">⚡</div>
+                    <h3 class="step-title">AI Analysis</h3>
+                    <p class="step-desc">Our deep learning neural vision model scans textures, venation, discoloration, and pathogen lesions.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <div class="step-icon-badge">🔬</div>
+                    <h3 class="step-title">Disease Detection</h3>
+                    <p class="step-desc">Receive real model classification across major crop conditions with verified confidence metrics.</p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-card">
+                    <div class="step-number">04</div>
+                    <div class="step-icon-badge">🌿</div>
+                    <h3 class="step-title">Care Guidance</h3>
+                    <p class="step-desc">Access structured organic treatments, cultural prevention protocols, and follow up with Plant Doctor AI chat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT SECTION
+         ====================================================================== -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-card">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <span class="section-badge">Modern Agronomy</span>
+                        <h2>About Plant Doctor AI</h2>
+                        <p>
+                            <strong>Plant Doctor AI</strong> combines computer vision and AI-assisted plant care guidance to help farmers, agronomists, and home gardeners identify possible plant diseases from leaf images.
+                        </p>
+                        <p>
+                            Trained on extensive agricultural pathology datasets, our vision system recognizes bacterial blights, rusts, mildews, viral mottling, and nutrient deficiencies across commercial cash crops, staple grains, and horticultural produce.
+                        </p>
+                        <p>
+                            Beyond detection, Plant Doctor AI equips you with organic remedies, chemical management guidelines, spray schedules, and an interactive assistant to safeguard your yield.
+                        </p>
+                    </div>
+
+                    <div class="crop-tags-container">
+                        <h4 class="crop-tags-title">Supported Crops & Foliage</h4>
+                        <div class="crop-tags-list">
+                            <span class="crop-tag">🌾 Cotton (Kapas)</span>
+                            <span class="crop-tag">🌱 Soybean</span>
+                            <span class="crop-tag">🎋 Sugarcane (Ganna)</span>
+                            <span class="crop-tag">🧅 Onion (Kanda)</span>
+                            <span class="crop-tag">🫒 Pomegranate (Dalimb)</span>
+                            <span class="crop-tag">🍇 Grape (Draksh)</span>
+                            <span class="crop-tag">🌾 Rice / Paddy</span>
+                            <span class="crop-tag">🫘 Gram / Chickpea</span>
+                            <span class="crop-tag">🌽 Corn / Maize</span>
+                            <span class="crop-tag">🥔 Potato</span>
+                            <span class="crop-tag">🍅 Tomato</span>
+                            <span class="crop-tag">🫑 Bell Pepper</span>
+                            <span class="crop-tag">🍎 Apple</span>
+                            <span class="crop-tag">🌾 Barley</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         FOOTER
+         ====================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">🌿 Plant Doctor AI</div>
+                    <p class="footer-tagline">
+                        Smarter plant care with AI. Helping growers protect crops with computer vision and science-backed agricultural guidance.
+                    </p>
+                    <div class="footer-network-box">
+                        <strong>📱 Mobile Access:</strong> Connect your phone to the same Wi-Fi and open <code>http://&lt;PC_IP&gt;:5000</code> in your mobile browser.
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#detect">Detect Disease</a></li>
+                        <li><a href="#chat-section">Plant Doctor AI</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="footer-heading">Safety & Trust</h4>
+                    <ul class="footer-links">
+                        <li><a href="#about">Supported Crops</a></li>
+                        <li><a href="#detect">Upload Guidelines</a></li>
+                        <li><a href="#chat-section">Agronomic Advice</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <div>&copy; 2026 Plant Doctor AI. All rights reserved.</div>
+                <div>🌿 Plant Doctor AI provides general informational guidance. For severe or uncertain cases, consult a qualified agricultural professional.</div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application JavaScript -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

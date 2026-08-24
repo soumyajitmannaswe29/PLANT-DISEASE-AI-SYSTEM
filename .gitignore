@@ -1,0 +1,25 @@
+﻿# Environment & API keys
+.env
+*.env
+
+# Python & Virtual Environments
+.venv/
+venv/
+ENV/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Temporary Uploads
+uploadimages/
+!uploadimages/.gitkeep
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+*.swp
+
+# Scratch / Debug logs
+scratch/
+*.log
