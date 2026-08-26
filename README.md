@@ -36,43 +36,11 @@
 - Python 3.11 or 3.12 (or virtual environment)
 - Pre-trained model `models/Plant_disease_pwp.keras` (already present in the repository)
 
-### 2. Environment Setup
-
-Using `uv` (recommended) or standard `venv`:
-
-```bash
-# Create virtual environment with Python 3.11
-uv venv --python 3.11 .venv
-
-# Activate virtual environment
-# On Windows:
-.venv\Scripts\activate
-# On Linux/macOS:
-source .venv/bin/activate
 
 # Install dependencies
 uv pip install -r requirements.txt
 # OR
 pip install flask tensorflow numpy pillow python-dotenv requests google-genai
-```
-
-### 3. Configure Gemini AI (Optional but Recommended)
-
-The application works offline using the local CNN. For state-of-the-art Cloud Vision and Chatbot features:
-
-1. Copy `.env.example` to `.env`:
-   ```bash
-   cp .env.example .env
-   ```
-2. Add your actual API key:
-   ```ini
-   GEMINI_API_KEY=your_actual_api_key_here
-   ```
-
-### 4. Run the Application
-
-```bash
-python app.py
 ```
 
 Console output will display:
